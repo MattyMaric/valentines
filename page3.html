@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<title>Uhvati srca 💕</title>
+		<link rel="stylesheet" href="styles.css" />
+		<style>
+			html, body {
+				height: 100%;
+				overflow: hidden;
+				touch-action: manipulation;
+			}
+			body {
+				padding: 0;
+				margin: 0;
+			}
+			.game-wrapper {
+				width: 100%;
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+			}
+			.game-header {
+				background: rgba(255,255,255,0.15);
+				backdrop-filter: blur(6px);
+				padding: 12px 16px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				z-index: 100;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+			.game-title {
+				font-size: 1.1rem;
+				color: #fff;
+				margin: 0;
+				text-shadow: 0 2px 8px rgba(214,59,106,0.3);
+			}
+			.game-stats {
+				display: flex;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+			.stat {
+				background: rgba(255,255,255,0.9);
+				padding: 6px 12px;
+				border-radius: 20px;
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: #ff4d8b;
+			}
+			.stat.total {
+				background: linear-gradient(180deg, #ffeb3b, #ffc107);
+				color: #5d4037;
+			}
+			.game-area {
+				flex: 1;
+				position: relative;
+				overflow: hidden;
+				min-height: 0;
+			}
+			.heart {
+				position: absolute;
+				font-size: clamp(1.8rem, 8vw, 2.5rem);
+				cursor: pointer;
+				user-select: none;
+				transition: transform 0.1s ease;
+				animation: fall linear forwards;
+				z-index: 10;
+				padding: 8px;
+				-webkit-tap-highlight-color: transparent;
+			}
+			.heart:active {
+				transform: scale(1.3);
+			}
+			.heart.caught {
+				animation: pop 0.3s ease-out forwards;
+			}
+			.heart.golden {
+				filter: drop-shadow(0 0 10px gold);
+			}
+			@keyframes fall {
+				from {
+					transform: translateY(-60px) rotate(0deg);
+				}
+				to {
+					transform: translateY(calc(100vh + 60px)) rotate(360deg);
+				}
+			}
+			@keyframes pop {
+				0% {
+					transform: scale(1);
+					opacity: 1;
+				}
+				50% {
+					transform: scale(1.8);
+					opacity: 0.8;
+				}
+				100% {
+					transform: scale(0);
+					opacity: 0;
+				}
+			}
+			.score-popup {
+				position: absolute;
+				font-size: 1.3rem;
+				font-weight: bold;
+				color: #ff4d8b;
+				pointer-events: none;
+				animation: floatUp 0.8s ease-out forwards;
+				z-index: 50;
+			}
+			.score-popup.golden {
+				color: gold;
+				font-size: 1.6rem;
+			}
+			@keyframes floatUp {
+				0% {
+					opacity: 1;
+					transform: translateY(0) scale(1);
+				}
+				100% {
+					opacity: 0;
+					transform: translateY(-60px) scale(1.5);
+				}
+			}
+			.game-footer {
+				background: rgba(255,255,255,0.15);
+				backdrop-filter: blur(6px);
+				padding: 12px 16px;
+				display: flex;
+				justify-content: center;
+				gap: 8px;
+				flex-wrap: wrap;
+				z-index: 100;
+			}
+			.game-btn {
+				cursor: pointer;
+				padding: 10px 18px;
+				border-radius: 14px;
+				border: none;
+				font-size: 0.95rem;
+				font-weight: 600;
+				transition: transform 0.2s ease;
+				text-decoration: none;
+				-webkit-tap-highlight-color: transparent;
+			}
+			.game-btn:active {
+				transform: scale(0.95);
+			}
+			.game-btn.primary {
+				background: linear-gradient(180deg, #ff4d8b, #d63b6a);
+				color: #fff;
+			}
+			.game-btn.secondary {
+				background: rgba(255,255,255,0.9);
+				color: #ff4d8b;
+			}
+			.game-btn.shop {
+				background: linear-gradient(180deg, #ffeb3b, #ffc107);
+				color: #5d4037;
+			}
+			
+			/* Overlays */
+			.game-overlay {
+				position: absolute;
+				inset: 0;
+				background: rgba(0,0,0,0.5);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				z-index: 200;
+				padding: 20px;
+			}
+			.game-overlay.hidden {
+				display: none;
+			}
+			.overlay-content {
+				background: linear-gradient(180deg, #fff 0%, #fff8fb 100%);
+				padding: 24px;
+				border-radius: 20px;
+				text-align: center;
+				box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+				max-width: 340px;
+				width: 100%;
+				max-height: 90vh;
+				overflow-y: auto;
+			}
+			.overlay-emoji {
+				font-size: 3rem;
+				margin-bottom: 12px;
+			}
+			.overlay-title {
+				font-size: 1.4rem;
+				color: #d63b6a;
+				margin: 0 0 8px 0;
+			}
+			.overlay-text {
+				font-size: 0.95rem;
+				color: #6b3450;
+				margin: 0 0 16px 0;
+				line-height: 1.5;
+			}
+			.final-score {
+				font-size: 2.2rem;
+				font-weight: 700;
+				color: #ff4d8b;
+				margin: 12px 0;
+			}
+			.love-message {
+				font-size: 1rem;
+				color: #d63b6a;
+				font-style: italic;
+				margin-top: 10px;
+			}
+			
+			/* Shop styles */
+			.shop-balance {
+				background: linear-gradient(180deg, #ffeb3b, #ffc107);
+				padding: 12px 20px;
+				border-radius: 16px;
+				margin-bottom: 16px;
+				display: inline-block;
+			}
+			.shop-balance-text {
+				font-size: 0.85rem;
+				color: #5d4037;
+				margin: 0;
+			}
+			.shop-balance-amount {
+				font-size: 1.8rem;
+				font-weight: 700;
+				color: #5d4037;
+				margin: 0;
+			}
+			.coupon-list {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				margin-top: 16px;
+			}
+			.coupon-item {
+				background: #fff;
+				border: 2px solid #ffe0ec;
+				border-radius: 12px;
+				padding: 14px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+			}
+			.coupon-item.owned {
+				background: #e8f5e9;
+				border-color: #a5d6a7;
+			}
+			.coupon-info {
+				text-align: left;
+				flex: 1;
+			}
+			.coupon-name {
+				font-size: 0.95rem;
+				font-weight: 600;
+				color: #6b3450;
+				margin: 0 0 4px 0;
+			}
+			.coupon-price {
+				font-size: 0.8rem;
+				color: #ff4d8b;
+				margin: 0;
+			}
+			.coupon-item.owned .coupon-price {
+				color: #4caf50;
+			}
+			.buy-btn {
+				cursor: pointer;
+				padding: 8px 14px;
+				border-radius: 10px;
+				border: none;
+				font-size: 0.85rem;
+				font-weight: 600;
+				background: linear-gradient(180deg, #ff4d8b, #d63b6a);
+				color: #fff;
+				white-space: nowrap;
+				-webkit-tap-highlight-color: transparent;
+			}
+			.buy-btn:disabled {
+				background: #ccc;
+				cursor: not-allowed;
+			}
+			.buy-btn.owned {
+				background: #4caf50;
+			}
+			.close-shop-btn {
+				margin-top: 16px;
+			}
+			
+			@media (max-width: 380px) {
+				.game-header {
+					padding: 10px 12px;
+				}
+				.game-title {
+					font-size: 1rem;
+				}
+				.stat {
+					padding: 5px 10px;
+					font-size: 0.8rem;
+				}
+				.overlay-content {
+					padding: 20px;
+				}
+				.overlay-title {
+					font-size: 1.2rem;
+				}
+				.coupon-item {
+					padding: 10px;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="page-bg"></div>
+		
+		<div class="game-wrapper">
+			<header class="game-header">
+				<h1 class="game-title">Uhvati srca! 💕</h1>
+				<div class="game-stats">
+					<span class="stat" id="scoreDisplay">💖 0</span>
+					<span class="stat" id="timeDisplay">⏱️ 30</span>
+					<span class="stat total" id="totalDisplay">🏆 0</span>
+				</div>
+			</header>
+			
+			<div class="game-area" id="gameArea"></div>
+			
+			<footer class="game-footer">
+				<a href="yes.html" class="game-btn secondary">← Natrag</a>
+				<button class="game-btn shop" id="shopBtn">🛒 Kuponi</button>
+				<button class="game-btn primary" id="restartBtn">🔄 Igraj</button>
+			</footer>
+		</div>
+
+		<!-- Start overlay -->
+		<div class="game-overlay" id="startOverlay">
+			<div class="overlay-content">
+				<div class="overlay-emoji">💕</div>
+				<h2 class="overlay-title">Uhvati srca!</h2>
+				<p class="overlay-text">
+					Tapni na srca koja padaju da ih uhvatiš!<br>
+					Zlatna srca vrijede više! ✨
+				</p>
+				<p class="overlay-text">
+					Sakupljena srca možeš zamijeniti za kupone! 🎁
+				</p>
+				<button class="game-btn primary" id="startBtn">Igraj! 💖</button>
+			</div>
+		</div>
+
+		<!-- End overlay -->
+		<div class="game-overlay hidden" id="endOverlay">
+			<div class="overlay-content">
+				<div class="overlay-emoji">🎉</div>
+				<h2 class="overlay-title">Vrijeme je isteklo!</h2>
+				<p class="overlay-text">Uhvatio/la si:</p>
+				<div class="final-score" id="finalScore">0</div>
+				<p class="overlay-text">srca!</p>
+				<p class="love-message" id="loveMessage"></p>
+				<div style="display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap;">
+					<button class="game-btn primary" id="playAgainBtn">Igraj opet! 💕</button>
+					<button class="game-btn shop" id="toShopBtn">🛒 Kuponi</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Shop overlay -->
+		<div class="game-overlay hidden" id="shopOverlay">
+			<div class="overlay-content">
+				<div class="overlay-emoji">🛒</div>
+				<h2 class="overlay-title">Kupon Shop</h2>
+				
+				<div class="shop-balance">
+					<p class="shop-balance-text">Tvoja srca:</p>
+					<p class="shop-balance-amount" id="shopBalance">0 💖</p>
+				</div>
+				
+				<div class="coupon-list" id="couponList">
+					<!-- Coupons will be generated by JavaScript -->
+				</div>
+				
+				<button class="game-btn secondary close-shop-btn" id="closeShopBtn">← Zatvori</button>
+			</div>
+		</div>
+
+		<script>
+			// ========================================
+			// GAME SETTINGS
+			// ========================================
+			const GAME_DURATION = 30; // seconds
+			const SPAWN_INTERVAL = 500; // ms between hearts (faster for mobile)
+			const HEART_EMOJIS = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝'];
+			const GOLDEN_CHANCE = 0.12; // 12% chance for golden heart
+			
+			const LOVE_MESSAGES = [
+				"Svako srce te vodi bliže meni! 💕",
+				"Ti si moje najveće blago! 💖",
+				"Volim te do neba i natrag! 🌙",
+				"Zajedno smo nepobjedivi! 💪❤️",
+				"Ti si razlog mog osmijeha! 😊",
+				"Moje srce kuca samo za tebe! 💓",
+			];
+
+			// ========================================
+			// COUPONS - Customize these!
+			// ========================================
+			const COUPONS = [
+				{ id: 'hug', name: '🤗 Besplatni zagrljaj', price: 5 },
+				{ id: 'kiss', name: '💋 Poljubac na zahtjev', price: 20 },
+				{ id: 'massage', name: '💆 5-minutna masaža', price: 100 },
+				{ id: 'movie', name: '🎬 Izbor filma večeras', price: 50 },
+				{ id: 'breakfast', name: '💸 Biraš ko plaća račun', price: 300 },
+				{ id: 'date', name: '💕 Romantična večer', price: 50 },
+				{ id: 'wish', name: '⭐ Jedna želja', price: 75 },
+				{ id: 'day', name: '👑 Cijeli dan po tvom', price: 100 },
+                { id: 'special', name: '🔮 Nešto posebno...', price: 67, isSecret: true },
+				{ id: 'secret', name: '❓ ???', price: 150, isSecret: true }
+			];
+
+			// ========================================
+			// PERSISTENT STORAGE
+			// ========================================
+			const STORAGE_KEY = 'valentines_hearts';
+			const COUPONS_KEY = 'valentines_coupons';
+
+			function getTotalHearts() {
+				return parseInt(localStorage.getItem(STORAGE_KEY) || '0');
+			}
+
+			function setTotalHearts(amount) {
+				localStorage.setItem(STORAGE_KEY, amount.toString());
+				updateTotalDisplay();
+			}
+
+			function addHearts(amount) {
+				const current = getTotalHearts();
+				setTotalHearts(current + amount);
+			}
+
+			function getOwnedCoupons() {
+				return JSON.parse(localStorage.getItem(COUPONS_KEY) || '[]');
+			}
+
+			function addOwnedCoupon(couponId) {
+				const owned = getOwnedCoupons();
+				if (!owned.includes(couponId)) {
+					owned.push(couponId);
+					localStorage.setItem(COUPONS_KEY, JSON.stringify(owned));
+				}
+			}
+
+			// ========================================
+			// GAME LOGIC
+			// ========================================
+			
+			const gameArea = document.getElementById('gameArea');
+			const scoreDisplay = document.getElementById('scoreDisplay');
+			const timeDisplay = document.getElementById('timeDisplay');
+			const totalDisplay = document.getElementById('totalDisplay');
+			const startOverlay = document.getElementById('startOverlay');
+			const endOverlay = document.getElementById('endOverlay');
+			const shopOverlay = document.getElementById('shopOverlay');
+			const startBtn = document.getElementById('startBtn');
+			const restartBtn = document.getElementById('restartBtn');
+			const playAgainBtn = document.getElementById('playAgainBtn');
+			const shopBtn = document.getElementById('shopBtn');
+			const toShopBtn = document.getElementById('toShopBtn');
+			const closeShopBtn = document.getElementById('closeShopBtn');
+			const finalScore = document.getElementById('finalScore');
+			const loveMessage = document.getElementById('loveMessage');
+			const shopBalance = document.getElementById('shopBalance');
+			const couponList = document.getElementById('couponList');
+
+			let score = 0;
+			let timeLeft = GAME_DURATION;
+			let gameInterval = null;
+			let spawnInterval = null;
+			let isPlaying = false;
+
+			function updateTotalDisplay() {
+				totalDisplay.textContent = `🏆 ${getTotalHearts()}`;
+			}
+
+			function startGame() {
+				score = 0;
+				timeLeft = GAME_DURATION;
+				isPlaying = true;
+				
+				scoreDisplay.textContent = '💖 0';
+				timeDisplay.textContent = `⏱️ ${timeLeft}`;
+				
+				startOverlay.classList.add('hidden');
+				endOverlay.classList.add('hidden');
+				shopOverlay.classList.add('hidden');
+				
+				// Clear any existing hearts
+				gameArea.innerHTML = '';
+				
+				// Start spawning hearts
+				spawnInterval = setInterval(spawnHeart, SPAWN_INTERVAL);
+				
+				// Start countdown
+				gameInterval = setInterval(() => {
+					timeLeft--;
+					timeDisplay.textContent = `⏱️ ${timeLeft}`;
+					
+					if (timeLeft <= 0) {
+						endGame();
+					}
+				}, 1000);
+			}
+
+			function endGame() {
+				isPlaying = false;
+				clearInterval(gameInterval);
+				clearInterval(spawnInterval);
+				
+				// Add score to total hearts
+				addHearts(score);
+				
+				// Remove remaining hearts
+				setTimeout(() => {
+					gameArea.innerHTML = '';
+				}, 500);
+				
+				// Show end screen
+				finalScore.textContent = score;
+				loveMessage.textContent = LOVE_MESSAGES[Math.floor(Math.random() * LOVE_MESSAGES.length)];
+				endOverlay.classList.remove('hidden');
+			}
+
+			function spawnHeart() {
+				if (!isPlaying) return;
+				
+				const heart = document.createElement('div');
+				const isGolden = Math.random() < GOLDEN_CHANCE;
+				
+				heart.className = 'heart' + (isGolden ? ' golden' : '');
+				heart.textContent = isGolden ? '💛' : HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+				heart.dataset.points = isGolden ? 5 : 1;
+				
+				// Random horizontal position (with padding for touch targets)
+				const maxX = gameArea.offsetWidth - 60;
+				heart.style.left = (10 + Math.random() * maxX) + 'px';
+				
+				// Random fall duration (speed) - faster on mobile for better gameplay
+				const duration = 2 + Math.random() * 1.5; // 2-3.5 seconds
+				heart.style.animationDuration = duration + 's';
+				
+				// Handle tap/click
+				const catchHandler = (e) => {
+					e.preventDefault();
+					e.stopPropagation();
+					catchHeart(e, heart);
+				};
+				
+				heart.addEventListener('click', catchHandler);
+				heart.addEventListener('touchstart', catchHandler, { passive: false });
+				
+				gameArea.appendChild(heart);
+				
+				// Remove heart after animation
+				setTimeout(() => {
+					if (heart.parentNode && !heart.classList.contains('caught')) {
+						heart.remove();
+					}
+				}, duration * 1000);
+			}
+
+			function catchHeart(e, heart) {
+				if (heart.classList.contains('caught')) return;
+				
+				heart.classList.add('caught');
+				const points = parseInt(heart.dataset.points);
+				score += points;
+				scoreDisplay.textContent = `💖 ${score}`;
+				
+				// Show score popup
+				const popup = document.createElement('div');
+				popup.className = 'score-popup' + (points > 1 ? ' golden' : '');
+				popup.textContent = `+${points}`;
+				popup.style.left = heart.style.left;
+				popup.style.top = heart.offsetTop + 'px';
+				gameArea.appendChild(popup);
+				
+				setTimeout(() => {
+					popup.remove();
+					heart.remove();
+				}, 300);
+			}
+
+			// ========================================
+			// SHOP LOGIC
+			// ========================================
+
+			function openShop() {
+				endOverlay.classList.add('hidden');
+				startOverlay.classList.add('hidden');
+				shopOverlay.classList.remove('hidden');
+				renderShop();
+			}
+
+			function closeShop() {
+				shopOverlay.classList.add('hidden');
+				if (!isPlaying) {
+					startOverlay.classList.remove('hidden');
+				}
+			}
+
+			function renderShop() {
+				const total = getTotalHearts();
+				const owned = getOwnedCoupons();
+				
+				shopBalance.textContent = `${total} 💖`;
+				
+				couponList.innerHTML = '';
+				
+				COUPONS.forEach(coupon => {
+					const isOwned = owned.includes(coupon.id);
+					const canAfford = total >= coupon.price;
+					const isSecretType = coupon.isSecret;
+					
+					const item = document.createElement('div');
+					item.className = 'coupon-item' + (isOwned ? ' owned' : '');
+					
+					// For secret coupons that are owned, show "Otvori" button instead
+					if (isOwned && isSecretType) {
+						item.innerHTML = `
+							<div class="coupon-info">
+								<p class="coupon-name">${coupon.name}</p>
+								<p class="coupon-price">✅ Kupljeno!</p>
+							</div>
+							<button class="buy-btn owned" 
+								data-id="${coupon.id}" 
+								style="background: linear-gradient(180deg, #b44dff, #8a2be2);">
+								Otvori ➜
+							</button>
+						`;
+					} else {
+						item.innerHTML = `
+							<div class="coupon-info">
+								<p class="coupon-name">${coupon.name}</p>
+								<p class="coupon-price">${isOwned ? '✅ Kupljeno!' : coupon.price + ' srca'}</p>
+							</div>
+							<button class="buy-btn ${isOwned ? 'owned' : ''}" 
+								${isOwned || !canAfford ? 'disabled' : ''} 
+								data-id="${coupon.id}" 
+								data-price="${coupon.price}">
+								${isOwned ? '✓' : 'Kupi'}
+							</button>
+						`;
+					}
+					
+					couponList.appendChild(item);
+				});
+				
+				// Add click handlers to buy buttons (not owned)
+				couponList.querySelectorAll('.buy-btn:not(.owned)').forEach(btn => {
+					btn.addEventListener('click', () => {
+						const id = btn.dataset.id;
+						const price = parseInt(btn.dataset.price);
+						buyCoupon(id, price);
+					});
+				});
+				
+				// Add click handlers for owned secret coupons to revisit
+				couponList.querySelectorAll('.buy-btn.owned').forEach(btn => {
+					const id = btn.dataset.id;
+					if (id === 'secret') {
+						btn.addEventListener('click', () => {
+							window.location.href = 'secret.html';
+						});
+					} else if (id === 'special') {
+						btn.addEventListener('click', () => {
+							window.location.href = 'special.html';
+						});
+					}
+				});
+			}
+
+			function buyCoupon(couponId, price) {
+				const total = getTotalHearts();
+				if (total >= price) {
+					setTotalHearts(total - price);
+					addOwnedCoupon(couponId);
+					
+					// Check if it's the secret coupon
+					if (couponId === 'secret') {
+						window.location.href = 'secret.html';
+						return;
+					}
+					
+					// Check if it's the special coupon
+					if (couponId === 'special') {
+						window.location.href = 'special.html';
+						return;
+					}
+					
+					renderShop();
+				}
+			}
+
+			// ========================================
+			// EVENT LISTENERS
+			// ========================================
+			
+			startBtn.addEventListener('click', startGame);
+			restartBtn.addEventListener('click', startGame);
+			playAgainBtn.addEventListener('click', startGame);
+			shopBtn.addEventListener('click', openShop);
+			toShopBtn.addEventListener('click', openShop);
+			closeShopBtn.addEventListener('click', closeShop);
+			
+			// Initialize total display
+			updateTotalDisplay();
+		</script>
+	</body>
+</html>

@@ -1,0 +1,33 @@
+:root{
+  --bg1: #ffecf2;
+  --bg2: #ffd6e8;
+  --accent: #ff4d8b;
+  --accent-dark: #d63b6a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+body{
+  background: radial-gradient(circle at 10% 10%, var(--bg1), transparent 20%), linear-gradient(160deg,#ffd6e8 0%, #ffb3d9 50%, #ffd6e8 100%);
+  display:flex;align-items:center;justify-content:center;padding:40px;color:#2b0731;
+}
+.page-bg{position:fixed;inset:0;background-image:radial-gradient(rgba(255,77,139,0.06) 1px, transparent 1px);background-size:40px 40px;pointer-events:none}
+.wrapper{width:100%;max-width:760px}
+.card{background:rgba(255,255,255,0.12);backdrop-filter: blur(6px);border-radius:20px;padding:36px;text-align:center;box-shadow:0 12px 40px rgba(215,59,106,0.18);border:1px solid rgba(255,255,255,0.08)}
+.question{font-size:2rem;margin:0 0 18px 0;color:#fff;text-shadow:0 2px 12px rgba(214,59,106,0.25)}
+.choices{display:flex;gap:18px;justify-content:center;align-items:center}
+.choice{cursor:pointer;padding:16px 28px;border-radius:14px;border:none;font-size:1.05rem;font-weight:600;transition:transform .22s ease, box-shadow .22s;box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.choice.small{padding:8px 14px;font-size:.95rem}
+.yes{background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:#fff}
+.no{background:#fff;color:var(--accent);border:2px solid rgba(255,77,139,0.14)}
+.choice:active{transform:scale(.98)}
+
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg, rgba(0,0,0,0.32), rgba(0,0,0,0.32));}
+.overlay.hidden{display:none}
+.message{background:linear-gradient(180deg, #fff 0%, #fff8fb 100%);padding:28px;border-radius:14px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+.message h2{margin:0 0 6px 0;color:var(--accent-dark)}
+.message p{margin:0 0 12px 0;color:#6b3450}
+
+/* little animated heart in the background */
+.card::after{content:'❤';position:absolute;font-size:120px;opacity:.06;right:8%;top:10%;transform:rotate(-20deg);pointer-events:none}
+
+@media (max-width:520px){.question{font-size:1.4rem}.choices{flex-direction:column}.choice{width:100%}}

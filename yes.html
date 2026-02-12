@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Yay! 💖</title>
+		<link rel="stylesheet" href="styles.css" />
+		<style>
+			.yes-page {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 24px;
+			}
+			.couple-image {
+				width: 100%;
+				max-width: 300px;
+				border-radius: 16px;
+				box-shadow: 0 12px 40px rgba(215,59,106,0.25);
+				object-fit: cover;
+			}
+			.love-message {
+				font-size: 1.5rem;
+				color: #fff;
+				text-shadow: 0 2px 12px rgba(214,59,106,0.25);
+				margin: 0;
+				text-align: center;
+			}
+			.option-buttons {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+				width: 100%;
+				max-width: 280px;
+				margin-top: 12px;
+			}
+			.option-btn {
+				cursor: pointer;
+				padding: 16px 28px;
+				border-radius: 14px;
+				border: none;
+				font-size: 1.05rem;
+				font-weight: 600;
+				transition: transform .22s ease, box-shadow .22s;
+				box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+				text-decoration: none;
+				text-align: center;
+			}
+			.option-btn:active {
+				transform: scale(.98);
+			}
+			.option-btn.pink {
+				background: linear-gradient(180deg, #ff4d8b, #d63b6a);
+				color: #fff;
+			}
+			.option-btn.white {
+				background: #fff;
+				color: #ff4d8b;
+				border: 2px solid rgba(255,77,139,0.14);
+			}
+			.option-btn.purple {
+				background: linear-gradient(180deg, #b44dff, #8a2be2);
+				color: #fff;
+			}
+			@media (max-width: 520px) {
+				.love-message {
+					font-size: 1.2rem;
+				}
+				.couple-image {
+					max-width: 250px;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="page-bg"></div>
+		<main class="wrapper">
+			<section class="card yes-page">
+				<!-- Main GIF -->
+				<img src="maingif" alt="Us" class="couple-image" />
+				
+				<p class="love-message">Sretno valentinovo ljubavi! 💕<br>Volim teeeee!</p>
+				
+				<div class="option-buttons">
+					<a href="page1.html" class="option-btn pink">Važni trenutci</a>
+					<a href="page2.html" class="option-btn white">Zašto te volim</a>
+					<a href="page3.html" class="option-btn purple">Uhvati srca 💕</a>
+				</div>
+			</section>
+		</main>
+	</body>
+</html>

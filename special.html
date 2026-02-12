@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>🔮 Nešto posebno</title>
+		<link rel="stylesheet" href="styles.css" />
+		<style>
+			html, body {
+				height: auto;
+				min-height: 100%;
+				overflow-y: auto;
+			}
+			body {
+				padding: 40px 20px;
+			}
+			.special-page {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 24px;
+				padding: 30px 20px;
+				text-align: center;
+			}
+			.special-emoji {
+				font-size: 5rem;
+				animation: float 3s ease-in-out infinite;
+			}
+			@keyframes float {
+				0%, 100% { transform: translateY(0); }
+				50% { transform: translateY(-15px); }
+			}
+			.special-title {
+				font-size: 1.8rem;
+				color: #fff;
+				text-shadow: 0 2px 20px rgba(214,59,106,0.4);
+				margin: 0;
+			}
+			.special-content {
+				background: linear-gradient(180deg, #fff 0%, #fff8fb 100%);
+				border-radius: 20px;
+				padding: 30px;
+				max-width: 320px;
+				box-shadow: 0 12px 40px rgba(215,59,106,0.25);
+			}
+			.special-content p {
+				font-size: 1.1rem;
+				color: #6b3450;
+				line-height: 1.7;
+				margin: 0 0 16px 0;
+			}
+			.special-content p:last-child {
+				margin-bottom: 0;
+			}
+			.back-btn {
+				margin-top: 20px;
+				cursor: pointer;
+				padding: 14px 28px;
+				border-radius: 14px;
+				border: none;
+				font-size: 1rem;
+				font-weight: 600;
+				background: rgba(255,255,255,0.2);
+				color: #fff;
+				text-decoration: none;
+				transition: transform .22s ease;
+			}
+			.back-btn:active {
+				transform: scale(.98);
+			}
+			@media (max-width: 520px) {
+				.special-title {
+					font-size: 1.5rem;
+				}
+				.special-emoji {
+					font-size: 4rem;
+				}
+				.special-content {
+					padding: 24px;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="page-bg"></div>
+		
+		<main class="wrapper">
+			<section class="card special-page">
+				<div class="special-emoji">🔮</div>
+				
+				<h1 class="special-title">Nešto posebno za tebe! ✨</h1>
+				
+				<div class="special-content">
+					<p>Ovdje možeš napisati svoju posebnu poruku...</p>
+					<p>Možda nešto o vašoj priči, posebnom trenutku, ili obećanju za budućnost. 💕</p>
+					
+					<div class="tenor-gif-embed" data-postid="21272729" data-share-method="host" data-aspect-ratio="1.12676" data-width="100%"><a href="https://tenor.com/view/cachorro-rindo-michael-jackson-dog-laughing-gif-21272729">Cachorro Rindo GIF</a>from <a href="https://tenor.com/search/cachorro-gifs">Cachorro GIFs</a></div>
+					<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+				</div>
+				
+				<a href="page3.html" class="back-btn">← Natrag u shop</a>
+				<a href="yes.html" class="back-btn">← Natrag na početak</a>
+			</section>
+		</main>
+	</body>
+</html>

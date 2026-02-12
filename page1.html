@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Važni trenutci 💕</title>
+		<link rel="stylesheet" href="styles.css" />
+		<style>
+			html, body {
+				height: auto;
+				min-height: 100%;
+				overflow-y: auto;
+			}
+			body {
+				padding: 40px 20px;
+			}
+			.moments-page {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 20px;
+				padding: 20px;
+			}
+			.page-title {
+				font-size: 1.8rem;
+				color: #fff;
+				text-shadow: 0 2px 12px rgba(214,59,106,0.25);
+				margin: 0 0 10px 0;
+				text-align: center;
+			}
+			.countdown-grid {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 16px;
+				width: 100%;
+				max-width: 400px;
+			}
+			.countdown-card {
+				background: rgba(255,255,255,0.95);
+				border-radius: 16px;
+				padding: 20px;
+				text-align: center;
+				box-shadow: 0 8px 24px rgba(215,59,106,0.15);
+				transition: transform 0.2s ease;
+			}
+			.countdown-card:hover {
+				transform: translateY(-2px);
+			}
+			.countdown-card.highlight {
+				background: linear-gradient(180deg, #ff4d8b, #d63b6a);
+				color: #fff;
+			}
+			.countdown-card.highlight .countdown-label,
+			.countdown-card.highlight .countdown-number,
+			.countdown-card.highlight .countdown-unit {
+				color: #fff;
+			}
+			.countdown-emoji {
+				font-size: 2rem;
+				margin-bottom: 8px;
+			}
+			.countdown-label {
+				font-size: 0.95rem;
+				color: #6b3450;
+				margin-bottom: 8px;
+				font-weight: 500;
+			}
+			.countdown-number {
+				font-size: 2.5rem;
+				font-weight: 700;
+				color: #ff4d8b;
+				line-height: 1;
+			}
+			.countdown-unit {
+				font-size: 0.85rem;
+				color: #9b5070;
+				margin-top: 4px;
+			}
+			.back-btn {
+				margin-top: 20px;
+				cursor: pointer;
+				padding: 12px 24px;
+				border-radius: 14px;
+				border: none;
+				font-size: 1rem;
+				font-weight: 600;
+				background: #fff;
+				color: #ff4d8b;
+				text-decoration: none;
+				box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+				transition: transform .22s ease;
+			}
+			.back-btn:active {
+				transform: scale(.98);
+			}
+			@media (max-width: 520px) {
+				.page-title {
+					font-size: 1.4rem;
+				}
+				.countdown-number {
+					font-size: 2rem;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="page-bg"></div>
+		<main class="wrapper">
+			<section class="card moments-page">
+				<h1 class="page-title">Važni trenutci 💕</h1>
+				
+				<div class="countdown-grid">
+					<!-- Days since we met -->
+					<div class="countdown-card highlight">
+						<div class="countdown-emoji">💑</div>
+						<div class="countdown-label">Zajedno smo već</div>
+						<div class="countdown-number" id="days-together">---</div>
+						<div class="countdown-unit">dana</div>
+					</div>
+
+					<!-- Days till anniversary -->
+					<div class="countdown-card">
+						<div class="countdown-emoji">🎉</div>
+						<div class="countdown-label">Do naše godišnjice</div>
+						<div class="countdown-number" id="days-anniversary">---</div>
+						<div class="countdown-unit">dana</div>
+					</div>
+
+					<!-- Days since first kiss -->
+					<div class="countdown-card">
+						<div class="countdown-emoji">💋</div>
+						<div class="countdown-label">Od prvog poljupca</div>
+						<div class="countdown-number" id="days-first-kiss">---</div>
+						<div class="countdown-unit">dana</div>
+					</div>
+
+					<!-- Days till your birthday -->
+					<div class="countdown-card">
+						<div class="countdown-emoji">🎂</div>
+						<div class="countdown-label">Do tvog rođendana</div>
+						<div class="countdown-number" id="days-birthday">---</div>
+						<div class="countdown-unit">dana</div>
+					</div>
+
+					<!-- Hours spent together (estimate) -->
+					<div class="countdown-card">
+						<div class="countdown-emoji">⏰</div>
+						<div class="countdown-label">Sati provedenih skupa</div>
+						<div class="countdown-number" id="hours-together">---</div>
+						<div class="countdown-unit">sati (otprilike 💕)</div>
+					</div>
+
+					<!-- Days till next trip/date -->
+					<div class="countdown-card">
+						<div class="countdown-emoji">✈️</div>
+						<div class="countdown-label">Do našeg sljedećeg izleta</div>
+						<div class="countdown-number" id="days-trip">---</div>
+						<div class="countdown-unit">dana</div>
+					</div>
+				</div>
+
+				<a href="yes.html" class="back-btn">← Natrag</a>
+			</section>
+		</main>
+
+		<script>
+			// ========================================
+			// FILL IN YOUR DATES HERE! (YYYY, MM-1, DD)
+			// Note: Months are 0-indexed (January = 0)
+			// ========================================
+			
+			const DATES = {
+				// Date you started dating / met
+				weMet: new Date(2024, 5, 15),           // Example: January 1, 2024
+				
+				// Your anniversary date (this year)
+				anniversary: new Date(2026, 5, 15),      // Example: January 1, 2026
+				
+				// First kiss date
+				firstKiss: new Date(2024, 5, 22),       // Example: January 15, 2024
+				
+				// Her birthday (this year)
+				herBirthday: new Date(2026, 6, 28),     // Example: June 15, 2026
+				
+				// Next trip/special date
+				nextTrip: new Date(2026, 5, 15),        // Example: April 20, 2026
+				
+				// Average hours spent together per day (for fun calculation)
+				avgHoursPerDay: 4
+			};
+
+			// ========================================
+			// COUNTDOWN CALCULATIONS (Don't edit below)
+			// ========================================
+
+			const today = new Date();
+			today.setHours(0, 0, 0, 0);
+
+			function daysBetween(date1, date2) {
+				const oneDay = 24 * 60 * 60 * 1000;
+				return Math.round(Math.abs((date1 - date2) / oneDay));
+			}
+
+			function daysUntil(futureDate) {
+				const oneDay = 24 * 60 * 60 * 1000;
+				let diff = Math.ceil((futureDate - today) / oneDay);
+				// If the date has passed this year, calculate for next year
+				if (diff < 0) {
+					const nextYear = new Date(futureDate);
+					nextYear.setFullYear(nextYear.getFullYear() + 1);
+					diff = Math.ceil((nextYear - today) / oneDay);
+				}
+				return diff;
+			}
+
+			// Days together
+			const daysTogether = daysBetween(today, DATES.weMet);
+			document.getElementById('days-together').textContent = daysTogether.toLocaleString();
+
+			// Days till anniversary
+			const daysToAnniversary = daysUntil(DATES.anniversary);
+			document.getElementById('days-anniversary').textContent = daysToAnniversary;
+
+			// Days since first kiss
+			const daysFirstKiss = daysBetween(today, DATES.firstKiss);
+			document.getElementById('days-first-kiss').textContent = daysFirstKiss.toLocaleString();
+
+			// Days till birthday
+			const daysToBirthday = daysUntil(DATES.herBirthday);
+			document.getElementById('days-birthday').textContent = daysToBirthday;
+
+			// Approximate hours together
+			const hoursTogether = Math.round(daysTogether * DATES.avgHoursPerDay);
+			document.getElementById('hours-together').textContent = hoursTogether.toLocaleString();
+
+			// Days till trip
+			const daysToTrip = daysUntil(DATES.nextTrip);
+			document.getElementById('days-trip').textContent = daysToTrip;
+		</script>
+	</body>
+</html>
